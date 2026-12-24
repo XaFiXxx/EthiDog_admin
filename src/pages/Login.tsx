@@ -1,6 +1,7 @@
 
 import { useState, type FormEvent } from "react";
-import { login } from "../services/auth";
+import axios from "axios";
+import api, { getApiError } from "../api";
 
 const LOGO = "/src/img/Logo.png";
 
@@ -20,13 +21,13 @@ export default function Login() {
     setLoading(true);
 
     try {
-      await login(email.trim(), password);
+      await api.post("/auth/login", { email: email.trim(), password });
       window.location.replace("/");
     } catch (err) {
       setError(
-        err instanceof Error
-          ? err.message
-          : "Une erreur est survenue lors de la connexion."
+        axios.isAxiosError(err) && err.response?.status === 401
+          ? "Adresse e-mail ou mot de passe incorrect."
+          : getApiError(err, "Une erreur est survenue lors de la connexion.")
       );
 
       setLoading(false);
@@ -40,6 +41,7 @@ export default function Login() {
           <img
             src={LOGO}
             alt="EthiDog"
+            onError={event => { event.currentTarget.style.display = "none"; }}
             className="h-32 w-32 object-contain"
           />
 

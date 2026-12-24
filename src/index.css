@@ -10,3 +10,52 @@ body {
   margin: 0;
   min-width: 320px;
 }
+/* Interface d'administration : styles partagés par les formulaires et listes. */
+.admin-panel {
+  background: white;
+  border: 1px solid #e2e7df;
+  border-radius: 12px;
+}
+
+.admin-field {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid #d9e2d9;
+  border-radius: 8px;
+  background: white;
+  color: #1d3326;
+}
+
+.admin-field:focus {
+  outline: 2px solid #799b80;
+  outline-offset: 1px;
+}
+
+.admin-button, .admin-button-secondary, .admin-button-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-button { background: #173f2b; color: white; }
+.admin-button:hover { background: #24583d; }
+.admin-button-secondary { background: white; color: #173f2b; border: 1px solid #d9e2d9; }
+.admin-button-secondary:hover { background: #f0f4ef; }
+.admin-button-delete { color: #b91c1c; }
+.admin-button-delete:hover { background: #fef2f2; }
+
+.admin-button:disabled, .admin-button-secondary:disabled, .admin-button-delete:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.admin-field:disabled, fieldset:disabled .admin-field { background: #f5f6f3; }
